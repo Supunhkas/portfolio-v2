@@ -2,6 +2,7 @@ import type { Skill, SkillCategoryMeta } from "@/types/skill";
 
 export const skillCategories: SkillCategoryMeta[] = [
   { id: "frontend", label: "Frontend" },
+  { id: "mobile", label: "Mobile" },
   { id: "backend", label: "Backend & APIs" },
   { id: "database", label: "Databases" },
   { id: "cloud-devops", label: "Cloud & DevOps" },
@@ -17,11 +18,14 @@ export const skills: Skill[] = [
   { name: "TypeScript", category: "frontend", level: 5 },
   { name: "Angular", category: "frontend", level: 5 },
   { name: "RxJS", category: "frontend", level: 4 },
-  { name: "React Native", category: "frontend", level: 4 },
   { name: "Redux", category: "frontend", level: 3 },
   { name: "Zustand", category: "frontend", level: 3 },
   { name: "Tailwind CSS", category: "frontend", level: 4 },
   { name: "Bootstrap", category: "frontend", level: 3 },
+
+  // Mobile
+  { name: "React Native", category: "mobile", level: 4 },
+  { name: "Expo", category: "mobile", level: 4 },
 
   // Backend
   { name: "Node.js", category: "backend", level: 5 },

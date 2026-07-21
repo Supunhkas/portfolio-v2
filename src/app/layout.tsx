@@ -8,6 +8,7 @@ import { CommandPalette } from "@/components/command-palette/command-palette";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/shared/json-ld";
+import { AssistantWidget } from "@/components/assistant/assistant-widget";
 import { siteConfig } from "@/data/site";
 
 const geistSans = Geist({
@@ -87,6 +88,7 @@ export default function RootLayout({
             <Footer />
             <CommandPalette />
           </CommandPaletteProvider>
+          <AssistantWidget />
           <Toaster />
         </ThemeProvider>
       </body>

@@ -1,5 +1,6 @@
 export type SkillCategory =
   | "frontend"
+  | "mobile"
   | "backend"
   | "database"
   | "cloud-devops"

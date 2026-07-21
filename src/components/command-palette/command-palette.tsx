@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { Download, ExternalLink, Hash, MoonStar } from "lucide-react";
+import { Download, ExternalLink, Hash, MoonStar, Sparkles } from "lucide-react";
 import { useCommandPalette } from "@/components/command-palette/command-palette-provider";
 import { commandItems, type CommandItemData } from "@/data/commands";
 import { siteConfig } from "@/data/site";
@@ -23,6 +23,7 @@ const icons: Record<CommandItemData["type"], typeof Hash> = {
   resume: Download,
   theme: MoonStar,
   external: ExternalLink,
+  assistant: Sparkles,
 };
 
 export function CommandPalette() {
@@ -50,6 +51,9 @@ export function CommandPalette() {
         break;
       case "external":
         if (item.href) window.open(item.href, "_blank", "noopener,noreferrer");
+        break;
+      case "assistant":
+        setTimeout(() => window.dispatchEvent(new Event("open-assistant")), 50);
         break;
     }
   }
