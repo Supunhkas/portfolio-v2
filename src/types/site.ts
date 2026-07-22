@@ -14,6 +14,7 @@ export interface SiteConfig {
   shortStatement: string;
   yearsExperience: number;
   location: string;
+  locationShort: string;
   email: string;
   phone: string;
   domain: string;

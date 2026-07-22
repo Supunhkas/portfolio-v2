@@ -8,6 +8,7 @@ export const siteConfig: SiteConfig = {
     "I own products end-to-end — from system architecture and database design to shipped, production-ready UI — for enterprise platforms, ERP integrations, and mobile apps.",
   yearsExperience: 4,
   location: "Gampaha, Sri Lanka",
+  locationShort: "Sri Lanka",
   email: "supunh.kas@gmail.com",
   phone: "+94 70 522 5468",
   domain: "https://supunharshana.com",
