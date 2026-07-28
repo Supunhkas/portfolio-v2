@@ -84,7 +84,7 @@
   --sidebar-border: oklch(0.9 0.006 75);
   --sidebar-ring: oklch(0.62 0.17 48 / 50%);
   --grid-line: oklch(0.19 0.012 75 / 6%);
-  --glow-primary: oklch(0.62 0.17 48 / 25%);
+  --glow-primary: oklch(0.62 0.17 48 / 40%);
   --noise-opacity: 0.02;
 }
 
@@ -121,7 +121,7 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.75 0.16 55 / 55%);
   --grid-line: oklch(0.96 0.004 75 / 5%);
-  --glow-primary: oklch(0.75 0.16 55 / 18%);
+  --glow-primary: oklch(0.75 0.16 55 / 35%);
   --noise-opacity: 0.03;
 }
 
@@ -143,32 +143,58 @@
   }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 100%);
+/* Barely-there grain texture — premium depth without a decorative "trick". */
+.hero-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
 }
 
-.hero-glow {
-  background: radial-gradient(circle, var(--glow-primary) 0%, transparent 70%);
+/* Small ambient glow behind the hero headline — idly drifts, and smoothly
+   follows the cursor when the visitor's pointer moves over the section.
+   Deliberately subtle (a small radius, low opacity), not a centerpiece. */
+@property --glow-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --glow-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 45%;
+}
+
+.hero-glow-cursor {
+  --glow-x: 50%;
+  --glow-y: 45%;
+  background: radial-gradient(560px circle at var(--glow-x) var(--glow-y), var(--glow-primary) 0%, transparent 70%);
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-glow {
-    animation: hero-glow-pulse 8s ease-in-out infinite;
+  .hero-glow-cursor {
+    animation: hero-glow-drift 9s ease-in-out infinite;
+  }
+
+  .hero-glow-cursor--tracking {
+    animation: none;
+    transition:
+      --glow-x 0.3s ease-out,
+      --glow-y 0.3s ease-out,
+      opacity 0.3s ease-out;
+    opacity: 1;
   }
 }
 
-@keyframes hero-glow-pulse {
+@keyframes hero-glow-drift {
   0%,
   100% {
-    opacity: 0.7;
-    transform: scale(1);
+    --glow-x: 32%;
+    --glow-y: 38%;
+    opacity: 0.75;
   }
   50% {
+    --glow-x: 68%;
+    --glow-y: 55%;
     opacity: 1;
-    transform: scale(1.08);
   }
 }

@@ -12,9 +12,9 @@ export function Projects() {
         description="Enterprise platforms, ERP integrations, mobile apps, and a solo-built trading system — each owned end-to-end, from architecture to production."
       />
 
-      <StaggerList className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <StaggerList className="mt-12 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
-          <StaggerItem key={project.slug}>
+          <StaggerItem key={project.slug} className="h-full">
             <ProjectCard project={project} />
           </StaggerItem>
         ))}
