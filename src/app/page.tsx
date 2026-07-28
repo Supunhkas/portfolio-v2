@@ -8,9 +8,11 @@ import { Architecture } from "@/components/sections/architecture";
 import { Resume } from "@/components/sections/resume";
 
 const CareerMap = dynamic(() =>
-  import("@/components/sections/career-map").then((m) => m.CareerMap)
+  import("@/components/sections/career-map").then((m) => m.CareerMap),
 );
-const Contact = dynamic(() => import("@/components/sections/contact").then((m) => m.Contact));
+const Contact = dynamic(() =>
+  import("@/components/sections/contact").then((m) => m.Contact),
+);
 
 export default function Home() {
   return (
@@ -20,8 +22,8 @@ export default function Home() {
       <Projects />
       <Skills />
       <CareerMap />
-      <Architecture />
-      <Achievements />
+      {/* <Architecture /> */}
+      {/* <Achievements /> */}
       <Resume />
       <Contact />
     </>
