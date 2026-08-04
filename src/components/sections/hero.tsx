@@ -75,7 +75,7 @@ function TerminalPanel() {
   const { visibleLines, charIndex, reduced } = useTypedBoot(bootLines);
 
   return (
-    <div className="w-full max-w-xl rounded-lg border border-border bg-card/60 text-left shadow-sm backdrop-blur-sm">
+    <div className="hero-terminal w-full max-w-xl rounded-lg border border-border bg-card/60 text-left shadow-sm backdrop-blur-sm">
       <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
         <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />

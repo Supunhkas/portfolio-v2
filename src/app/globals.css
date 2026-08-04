@@ -198,3 +198,23 @@
     opacity: 1;
   }
 }
+
+/* Soft ambient glow that breathes around the hero terminal panel, so it
+   reads as "powered on" rather than a static screenshot. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-terminal {
+    animation: hero-terminal-breathe 4s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-terminal-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px var(--border),
+      0 0 36px 2px var(--glow-primary);
+  }
+}

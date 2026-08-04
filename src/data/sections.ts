@@ -10,8 +10,8 @@ export const sections: NavSection[] = [
   { id: "projects", label: "Projects", showInNav: true },
   { id: "skills", label: "Skills", showInNav: true },
   { id: "career-map", label: "Career Map", showInNav: true },
-  { id: "architecture", label: "Architecture", showInNav: true },
-  { id: "achievements", label: "Achievements", showInNav: false },
+  // { id: "architecture", label: "Architecture", showInNav: true },
+  // { id: "achievements", label: "Achievements", showInNav: false },
   { id: "resume", label: "Resume", showInNav: true },
   { id: "contact", label: "Contact", showInNav: true },
 ];
