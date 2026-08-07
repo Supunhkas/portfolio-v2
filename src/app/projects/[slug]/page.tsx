@@ -67,7 +67,7 @@ export default async function ProjectDetailPage({
             <Image src={project.image} alt={project.name} fill priority className="object-cover" />
           </div>
         ) : (
-          <ProjectPlaceholder project={project} variant="cover" />
+          <ProjectPlaceholder project={project} />
         )}
       </div>
 
