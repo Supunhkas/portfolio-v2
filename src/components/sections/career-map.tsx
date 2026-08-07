@@ -37,15 +37,8 @@ function getConnectedIds(activeId: string | null, adjacency: Map<string, Set<str
   const connected = new Set<string>();
   if (!activeId) return connected;
   connected.add(activeId);
-  const queue = [activeId];
-  while (queue.length > 0) {
-    const current = queue.shift()!;
-    for (const neighbor of adjacency.get(current) ?? []) {
-      if (!connected.has(neighbor)) {
-        connected.add(neighbor);
-        queue.push(neighbor);
-      }
-    }
+  for (const neighbor of adjacency.get(activeId) ?? []) {
+    connected.add(neighbor);
   }
   return connected;
 }
