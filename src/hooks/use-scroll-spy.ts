@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export function useScrollSpy(sectionIds: string[], options?: IntersectionObserverInit): string {
-  const [activeId, setActiveId] = useState(sectionIds[0] ?? "");
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     const elements = sectionIds

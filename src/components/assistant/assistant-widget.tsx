@@ -29,7 +29,7 @@ export function AssistantWidget() {
       size="icon"
       aria-label="Open assistant"
       onClick={() => setOpen(true)}
-      className="fixed right-4 bottom-4 z-50 h-12 w-12 rounded-full shadow-lg sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-20 z-50 h-12 w-12 rounded-full shadow-lg sm:right-6 sm:bottom-6"
     >
       <MessageCircle aria-hidden="true" className="h-5 w-5" />
     </Button>

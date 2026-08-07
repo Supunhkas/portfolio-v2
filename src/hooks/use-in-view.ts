@@ -10,6 +10,11 @@ export function useInView<T extends HTMLElement>(options?: IntersectionObserverI
     const el = ref.current;
     if (!el) return;
 
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

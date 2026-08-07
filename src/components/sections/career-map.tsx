@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { careerMapEdges, careerMapNodes } from "@/data/career-map";
-import type { CareerMapColumn } from "@/types/career-map";
+import type { CareerMapColumn, CareerMapEdge } from "@/types/career-map";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { scrollToSection } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
 const columns: { id: CareerMapColumn; title: string }[] = [
@@ -14,13 +13,6 @@ const columns: { id: CareerMapColumn; title: string }[] = [
   { id: "technologies", title: "Technologies" },
 ];
 
-const columnToSection: Record<CareerMapColumn, string> = {
-  career: "timeline",
-  skills: "skills",
-  projects: "projects",
-  technologies: "projects",
-};
-
 interface PathData {
   key: string;
   d: string;
@@ -28,11 +20,43 @@ interface PathData {
   to: string;
 }
 
+function buildAdjacency(edges: CareerMapEdge[]): Map<string, Set<string>> {
+  const map = new Map<string, Set<string>>();
+  for (const { from, to } of edges) {
+    if (!map.has(from)) map.set(from, new Set());
+    if (!map.has(to)) map.set(to, new Set());
+    map.get(from)!.add(to);
+    map.get(to)!.add(from);
+  }
+  return map;
+}
+
+const careerMapAdjacency = buildAdjacency(careerMapEdges);
+
+function getConnectedIds(activeId: string | null, adjacency: Map<string, Set<string>>): Set<string> {
+  const connected = new Set<string>();
+  if (!activeId) return connected;
+  connected.add(activeId);
+  const queue = [activeId];
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+    for (const neighbor of adjacency.get(current) ?? []) {
+      if (!connected.has(neighbor)) {
+        connected.add(neighbor);
+        queue.push(neighbor);
+      }
+    }
+  }
+  return connected;
+}
+
 export function CareerMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const [paths, setPaths] = useState<PathData[]>([]);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [hoverId, setHoverId] = useState<string | null>(null);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const activeId = hoverId ?? pinnedId;
 
   const computePaths = useCallback(() => {
     const container = containerRef.current;
@@ -75,14 +99,10 @@ export function CareerMap() {
     };
   }, [computePaths]);
 
-  const connectedIds = new Set<string>();
-  if (activeId) {
-    connectedIds.add(activeId);
-    for (const edge of careerMapEdges) {
-      if (edge.from === activeId) connectedIds.add(edge.to);
-      if (edge.to === activeId) connectedIds.add(edge.from);
-    }
-  }
+  const connectedIds = useMemo(
+    () => getConnectedIds(activeId, careerMapAdjacency),
+    [activeId]
+  );
 
   return (
     <section id="career-map" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
@@ -129,11 +149,14 @@ export function CareerMap() {
                           if (el) nodeRefs.current.set(node.id, el);
                           else nodeRefs.current.delete(node.id);
                         }}
-                        onMouseEnter={() => setActiveId(node.id)}
-                        onMouseLeave={() => setActiveId(null)}
-                        onFocus={() => setActiveId(node.id)}
-                        onBlur={() => setActiveId(null)}
-                        onClick={() => scrollToSection(columnToSection[node.column])}
+                        onMouseEnter={() => setHoverId(node.id)}
+                        onMouseLeave={() => setHoverId(null)}
+                        onFocus={() => setHoverId(node.id)}
+                        onBlur={() => setHoverId(null)}
+                        onClick={() =>
+                          setPinnedId((current) => (current === node.id ? null : node.id))
+                        }
+                        aria-pressed={pinnedId === node.id}
                         className={cn(
                           "rounded-lg border px-3 py-2 text-left text-xs transition-all duration-200 sm:text-sm",
                           "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
