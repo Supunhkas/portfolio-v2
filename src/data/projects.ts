@@ -4,7 +4,8 @@ export const projects: Project[] = [
   {
     slug: "meeting-minutes-platform",
     name: "Meeting Minutes Management Platform",
-    tagline: "AI-assisted meeting capture and task automation for enterprise teams",
+    tagline:
+      "AI-assisted meeting capture and task automation for enterprise teams",
     problem:
       "Enterprise teams needed a reliable way to turn meetings into structured records and follow-up tasks without manual note-taking overhead.",
     description:
@@ -12,7 +13,17 @@ export const projects: Project[] = [
     role: "Tech lead & full-stack engineer — sole architect for backend, database, and frontend delivery",
     status: "production",
     category: "enterprise",
-    tech: ["Angular", "NestJS", "TypeScript", "MongoDB", "Redis", "Docker", "Azure", "Auth0", "RxJS"],
+    tech: [
+      "Angular",
+      "NestJS",
+      "TypeScript",
+      "MongoDB",
+      "Redis",
+      "Docker",
+      "Azure",
+      "Auth0",
+      "RxJS",
+    ],
     architectureNotes: [
       "Modular NestJS services expose REST APIs consumed by reusable Angular components built with Reactive Forms and RxJS",
       "MongoDB data model tuned with indexing and aggregation pipelines to keep API responses under 300ms",
@@ -38,7 +49,15 @@ export const projects: Project[] = [
     role: "Sole developer — architected and built the entire platform end-to-end",
     status: "production",
     category: "personal",
-    tech: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Bull", "Docker", "Binance API"],
+    tech: [
+      "NestJS",
+      "Next.js",
+      "PostgreSQL",
+      "Redis",
+      "Bull",
+      "Docker",
+      "Binance API",
+    ],
     architectureNotes: [
       "NestJS backend integrates with the Binance Futures API to stream market data and place orders",
       "Redis-backed Bull queues handle strategy evaluation and order execution asynchronously, keeping trade signals responsive under load",
@@ -58,7 +77,8 @@ export const projects: Project[] = [
   {
     slug: "budget-management-system",
     name: "Budget Management System",
-    tagline: "Enterprise budgeting and approvals wired directly into SAP Business One",
+    tagline:
+      "Enterprise budgeting and approvals wired directly into SAP Business One",
     problem:
       "Manual, spreadsheet-driven budget approval and MRN workflows were slow and error-prone across the organization.",
     description:
@@ -83,8 +103,10 @@ export const projects: Project[] = [
   },
   {
     slug: "citrus-fiztory",
+    image: "/projects/citrus-fiztory.png",
     name: "Citrus Fiztory",
-    tagline: "Full-stack restaurant management platform with real-time order flow",
+    tagline:
+      "Full-stack restaurant management platform with real-time order flow",
     problem:
       "Restaurant operators needed a unified system to manage orders, approvals, and customer/admin communication in real time, across both web and mobile.",
     description:
@@ -102,7 +124,7 @@ export const projects: Project[] = [
       { label: "Approval processing time", value: "-60%" },
       { label: "Status", value: "In UAT" },
     ],
-    links: {},
+    links: { liveUrl: "https://citrus-restaurant-fe.vercel.app" },
     featured: true,
     timeframe: "Freelance",
   },
@@ -117,7 +139,14 @@ export const projects: Project[] = [
     role: "Led full-stack development solo — backend, sync strategy, and mobile UI",
     status: "production",
     category: "mobile",
-    tech: ["React Native", "NestJS", "WatermelonDB", "SQLite", "NativeWind", "React Native Paper"],
+    tech: [
+      "React Native",
+      "NestJS",
+      "WatermelonDB",
+      "SQLite",
+      "NativeWind",
+      "React Native Paper",
+    ],
     architectureNotes: [
       "Local-first client architecture using WatermelonDB + SQLite with background sync against a NestJS backend",
       "Built for genuinely low-connectivity conditions rather than treating offline as an edge case",
@@ -158,7 +187,8 @@ export const projects: Project[] = [
   {
     slug: "printloop",
     name: "PrintLoop",
-    tagline: "Custom printing platform with an interactive design-to-order flow",
+    tagline:
+      "Custom printing platform with an interactive design-to-order flow",
     problem:
       "Customers needed an intuitive way to upload and preview custom print designs, while admins needed visibility into order status.",
     description:
