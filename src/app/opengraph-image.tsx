@@ -17,9 +17,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          backgroundColor: "#151310",
-          backgroundImage:
-            "radial-gradient(circle at 50% 0%, rgba(242,169,60,0.25), transparent 60%)",
+          backgroundColor: "#141312",
           color: "#f5f2ea",
           fontFamily: "sans-serif",
         }}
@@ -29,18 +27,16 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 10,
-            color: "#f2a93c",
-            fontSize: 24,
-            letterSpacing: 4,
-            textTransform: "uppercase",
+            color: "#f0575e",
+            fontSize: 26,
           }}
         >
-          {siteConfig.role} · {siteConfig.yearsExperience}+ Years Experience
+          {siteConfig.role}
         </div>
-        <div style={{ display: "flex", fontSize: 92, fontWeight: 700, marginTop: 24 }}>
+        <div style={{ display: "flex", fontSize: 88, fontWeight: 500, marginTop: 24 }}>
           {siteConfig.name}
         </div>
-        <div style={{ display: "flex", fontSize: 32, color: "#a8a296", marginTop: 20, maxWidth: 900 }}>
+        <div style={{ display: "flex", fontSize: 36, color: "#a8a296", marginTop: 20, maxWidth: 900 }}>
           {siteConfig.tagline}
         </div>
         <div style={{ display: "flex", gap: 12, marginTop: 48 }}>

@@ -2,10 +2,10 @@ import type { SiteConfig } from "@/types/site";
 
 export const siteConfig: SiteConfig = {
   name: "Supun Harshana",
-  role: "Senior Full-Stack Software Engineer",
-  tagline: "Senior Full-Stack Software Engineer building scalable web, mobile, and enterprise systems.",
+  role: "Senior Software Engineer",
+  tagline: "I build scalable NestJS backends and the web and mobile apps around them",
   shortStatement:
-    "I own products end-to-end — from system architecture and database design to shipped, production-ready UI — for enterprise platforms, ERP integrations, and mobile apps.",
+    "I own products end to end, from system architecture and database design to shipped, production-ready UI, for enterprise platforms, ERP integrations and mobile apps.",
   yearsExperience: 4,
   location: "Gampaha, Sri Lanka",
   email: "supunh.kas@gmail.com",
@@ -13,7 +13,7 @@ export const siteConfig: SiteConfig = {
   domain: "https://supunharshana.com",
   availability: {
     status: "selective",
-    label: "Open to freelance & select opportunities",
+    label: "Open to freelance and select opportunities",
   },
   social: [
     {
@@ -32,15 +32,28 @@ export const siteConfig: SiteConfig = {
       icon: "email",
     },
   ],
+  // The resume download is hidden for now: the PDF still names clients and
+  // carries a phone number. Re-enable once a public version exists.
   resumeUrl: "/resume/Supun_Harshana_Resume.pdf",
   keywords: [
-    "Senior Full Stack Developer",
-    "NestJS Developer",
-    "Angular Developer",
-    "React Native Developer",
-    "SAP Business One Integration Developer",
-    "Next.js Developer",
-    "TypeScript Engineer",
+    "NestJS developer",
+    "Node.js backend engineer",
+    "TypeScript",
+    "Next.js developer",
+    "React Native developer",
+    "Angular developer",
+    "Microservices",
+    "Freelance software engineer",
   ],
-  heroStack: ["React", "Next.js", "Angular", "Node.js", "NestJS", "TypeScript"],
+  heroStack: [
+    "NestJS",
+    "Node.js",
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Angular",
+    "React Native",
+    "MongoDB",
+    "AWS",
+  ],
 };

@@ -3,8 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
-import { CommandPaletteProvider } from "@/components/command-palette/command-palette-provider";
-import { CommandPalette } from "@/components/command-palette/command-palette";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -23,7 +21,7 @@ const geistMono = Geist_Mono({
 
 const title = `${siteConfig.name} — ${siteConfig.role}`;
 const description =
-  "Senior Full-Stack Software Engineer specializing in NestJS, Angular, React, Next.js, and React Native. Building scalable enterprise platforms, SAP Business One integrations, and mobile applications.";
+  "Senior software engineer building scalable NestJS backends and the web and mobile apps around them. Backend APIs, microservices, Next.js, Angular and React Native, plus fixes for inherited and AI-generated code.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domain),
@@ -80,14 +78,17 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <CommandPaletteProvider>
-            <Header />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-            <CommandPalette />
-          </CommandPaletteProvider>
+          <a
+            href="#main-content"
+            className="focus:bg-foreground focus:text-background sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:px-4 focus:py-2 focus:text-sm"
+          >
+            Skip to content
+          </a>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
           <AssistantWidget />
           <Toaster />
         </ThemeProvider>

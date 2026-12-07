@@ -2,16 +2,21 @@ export interface NavSection {
   id: string;
   label: string;
   showInNav?: boolean;
+  /** External destination. Rendered as a link that opens in a new tab. */
+  href?: string;
 }
 
 export const sections: NavSection[] = [
   { id: "home", label: "Home", showInNav: false },
-  { id: "timeline", label: "Experience", showInNav: true },
-  { id: "projects", label: "Projects", showInNav: true },
-  { id: "skills", label: "Skills", showInNav: true },
-  { id: "career-map", label: "Career Map", showInNav: true },
-  // { id: "architecture", label: "Architecture", showInNav: true },
-  // { id: "achievements", label: "Achievements", showInNav: false },
-  { id: "resume", label: "Resume", showInNav: true },
+  { id: "services", label: "Services", showInNav: true },
+  { id: "work", label: "Work", showInNav: true },
+  { id: "experience", label: "Experience", showInNav: true },
+  { id: "about", label: "About", showInNav: false },
   { id: "contact", label: "Contact", showInNav: true },
+  {
+    id: "github",
+    label: "GitHub",
+    showInNav: true,
+    href: "https://github.com/Supunhkas",
+  },
 ];

@@ -27,9 +27,9 @@ export function useScrollSpy(sectionIds: string[], options?: IntersectionObserve
             topId = id;
           }
         }
-        if (topRatio > 0) {
-          setActiveId(topId);
-        }
+        // Nothing in the reading band (top of the page, or a section that is
+        // not in the nav): show no active item rather than a stale one.
+        setActiveId(topRatio > 0 ? topId : "");
       },
       { rootMargin: "-20% 0px -70% 0px", threshold: [0, 0.25, 0.5, 0.75, 1], ...options }
     );

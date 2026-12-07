@@ -46,8 +46,6 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --color-grid-line: var(--grid-line);
-  --color-glow-primary: var(--glow-primary);
 }
 
 :root {
@@ -57,35 +55,33 @@
   --card-foreground: oklch(0.19 0.012 75);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.19 0.012 75);
-  --primary: oklch(0.62 0.17 48);
+  /* Accent red. Used for marks and small text, not for large fills. */
+  --primary: oklch(0.5 0.2 25);
   --primary-foreground: oklch(0.99 0.005 75);
-  --secondary: oklch(0.94 0.02 195);
-  --secondary-foreground: oklch(0.32 0.06 195);
+  --secondary: oklch(0.96 0.004 75);
+  --secondary-foreground: oklch(0.32 0.012 75);
   --muted: oklch(0.96 0.004 75);
   --muted-foreground: oklch(0.47 0.012 75);
-  --accent: oklch(0.94 0.012 75);
+  --accent: oklch(0.94 0.008 75);
   --accent-foreground: oklch(0.19 0.012 75);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.006 75);
-  --input: oklch(0.9 0.006 75);
-  --ring: oklch(0.62 0.17 48 / 50%);
-  --chart-1: oklch(0.62 0.17 48);
-  --chart-2: oklch(0.55 0.1 195);
-  --chart-3: oklch(0.72 0.14 60);
-  --chart-4: oklch(0.5 0.09 210);
-  --chart-5: oklch(0.4 0.03 75);
+  --destructive: oklch(0.52 0.2 27);
+  --border: oklch(0.19 0.012 75 / 10%);
+  --input: oklch(0.19 0.012 75 / 14%);
+  --ring: oklch(0.5 0.2 25 / 50%);
+  --chart-1: oklch(0.5 0.2 25);
+  --chart-2: oklch(0.55 0.012 75);
+  --chart-3: oklch(0.65 0.012 75);
+  --chart-4: oklch(0.75 0.01 75);
+  --chart-5: oklch(0.4 0.012 75);
   --radius: 0.625rem;
   --sidebar: oklch(0.98 0.003 75);
   --sidebar-foreground: oklch(0.19 0.012 75);
-  --sidebar-primary: oklch(0.62 0.17 48);
+  --sidebar-primary: oklch(0.5 0.2 25);
   --sidebar-primary-foreground: oklch(0.99 0.005 75);
-  --sidebar-accent: oklch(0.94 0.012 75);
+  --sidebar-accent: oklch(0.94 0.008 75);
   --sidebar-accent-foreground: oklch(0.19 0.012 75);
-  --sidebar-border: oklch(0.9 0.006 75);
-  --sidebar-ring: oklch(0.62 0.17 48 / 50%);
-  --grid-line: oklch(0.19 0.012 75 / 6%);
-  --glow-primary: oklch(0.62 0.17 48 / 40%);
-  --noise-opacity: 0.02;
+  --sidebar-border: oklch(0.19 0.012 75 / 10%);
+  --sidebar-ring: oklch(0.5 0.2 25 / 50%);
 }
 
 .dark {
@@ -95,34 +91,31 @@
   --card-foreground: oklch(0.96 0.004 75);
   --popover: oklch(0.185 0.006 75);
   --popover-foreground: oklch(0.96 0.004 75);
-  --primary: oklch(0.75 0.16 55);
-  --primary-foreground: oklch(0.17 0.02 55);
-  --secondary: oklch(0.26 0.03 195);
-  --secondary-foreground: oklch(0.85 0.06 195);
+  --primary: oklch(0.7 0.19 22);
+  --primary-foreground: oklch(0.16 0.01 22);
+  --secondary: oklch(0.23 0.006 75);
+  --secondary-foreground: oklch(0.85 0.006 75);
   --muted: oklch(0.23 0.006 75);
-  --muted-foreground: oklch(0.65 0.012 75);
-  --accent: oklch(0.25 0.02 55);
+  --muted-foreground: oklch(0.7 0.01 75);
+  --accent: oklch(0.25 0.006 75);
   --accent-foreground: oklch(0.96 0.004 75);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.75 0.16 55 / 55%);
-  --chart-1: oklch(0.75 0.16 55);
-  --chart-2: oklch(0.72 0.1 195);
-  --chart-3: oklch(0.6 0.15 60);
-  --chart-4: oklch(0.58 0.09 210);
-  --chart-5: oklch(0.7 0.02 75);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(0.96 0.004 75 / 10%);
+  --input: oklch(0.96 0.004 75 / 14%);
+  --ring: oklch(0.7 0.19 22 / 55%);
+  --chart-1: oklch(0.7 0.19 22);
+  --chart-2: oklch(0.7 0.01 75);
+  --chart-3: oklch(0.6 0.01 75);
+  --chart-4: oklch(0.5 0.01 75);
+  --chart-5: oklch(0.8 0.006 75);
   --sidebar: oklch(0.17 0.006 75);
   --sidebar-foreground: oklch(0.96 0.004 75);
-  --sidebar-primary: oklch(0.75 0.16 55);
-  --sidebar-primary-foreground: oklch(0.17 0.02 55);
-  --sidebar-accent: oklch(0.25 0.02 55);
+  --sidebar-primary: oklch(0.7 0.19 22);
+  --sidebar-primary-foreground: oklch(0.16 0.01 22);
+  --sidebar-accent: oklch(0.25 0.006 75);
   --sidebar-accent-foreground: oklch(0.96 0.004 75);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.75 0.16 55 / 55%);
-  --grid-line: oklch(0.96 0.004 75 / 5%);
-  --glow-primary: oklch(0.75 0.16 55 / 35%);
-  --noise-opacity: 0.03;
+  --sidebar-border: oklch(0.96 0.004 75 / 10%);
+  --sidebar-ring: oklch(0.7 0.19 22 / 55%);
 }
 
 @layer base {
@@ -135,6 +128,11 @@
   html {
     @apply font-sans;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -143,78 +141,30 @@
   }
 }
 
-/* Barely-there grain texture — premium depth without a decorative "trick". */
-.hero-texture {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: var(--noise-opacity);
+/* Offset anchor jumps so section tops clear the sticky 64px header. */
+section[id] {
+  scroll-margin-top: 4rem;
 }
 
-/* Small ambient glow behind the hero headline — idly drifts, and smoothly
-   follows the cursor when the visitor's pointer moves over the section.
-   Deliberately subtle (a small radius, low opacity), not a centerpiece. */
-@property --glow-x {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 50%;
-}
-@property --glow-y {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 45%;
-}
-
-.hero-glow-cursor {
-  --glow-x: 50%;
-  --glow-y: 45%;
-  background: radial-gradient(560px circle at var(--glow-x) var(--glow-y), var(--glow-primary) 0%, transparent 70%);
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-glow-cursor {
-    animation: hero-glow-drift 9s ease-in-out infinite;
+/* One entrance on load: a short fade and rise, staggered by --i. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
-  .hero-glow-cursor--tracking {
+.rise {
+  animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
     animation: none;
-    transition:
-      --glow-x 0.3s ease-out,
-      --glow-y 0.3s ease-out,
-      opacity 0.3s ease-out;
-    opacity: 1;
-  }
-}
-
-@keyframes hero-glow-drift {
-  0%,
-  100% {
-    --glow-x: 32%;
-    --glow-y: 38%;
-    opacity: 0.75;
-  }
-  50% {
-    --glow-x: 68%;
-    --glow-y: 55%;
-    opacity: 1;
-  }
-}
-
-/* Soft ambient glow that breathes around the hero terminal panel, so it
-   reads as "powered on" rather than a static screenshot. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-terminal {
-    animation: hero-terminal-breathe 4s ease-in-out infinite;
-  }
-}
-
-@keyframes hero-terminal-breathe {
-  0%,
-  100% {
-    box-shadow: 0 0 0 1px var(--border);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px var(--border),
-      0 0 36px 2px var(--glow-primary);
   }
 }

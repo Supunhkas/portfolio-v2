@@ -1,18 +1,26 @@
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
-  eyebrow: string;
+  /** HTTP method shown in the route label, for example "GET". */
+  method?: string;
+  /** Route path shown in the label, for example "/services". */
+  route: string;
   title: string;
   description?: string;
-  align?: "left" | "center";
+  className?: string;
 }
 
-export function SectionHeading({ eyebrow, title, description, align = "left" }: SectionHeadingProps) {
+export function SectionHeading({ method = "GET", route, title, description, className }: SectionHeadingProps) {
   return (
-    <ScrollReveal className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="font-mono text-xs tracking-widest text-primary uppercase">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-      {description ? <p className="mt-4 text-muted-foreground text-pretty">{description}</p> : null}
+    <ScrollReveal className={cn("max-w-3xl", className)}>
+      <p className="font-mono text-xs text-muted-foreground">
+        <span className="text-primary">{method}</span> {route}
+      </p>
+      <h2 className="mt-4 text-[clamp(2rem,4.5vw,3rem)] leading-[1.1] font-medium tracking-[-0.02em]">{title}</h2>
+      {description ? (
+        <p className="mt-4 max-w-xl text-base/7 text-pretty text-muted-foreground">{description}</p>
+      ) : null}
     </ScrollReveal>
   );
 }

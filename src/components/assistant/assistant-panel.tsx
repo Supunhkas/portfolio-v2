@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Send, Sparkles, X } from "lucide-react";
+import { MessageCircle, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ interface ChatMessage {
 }
 
 const STARTER_PROMPTS = [
-  "What's Supun's experience with SAP Business One?",
+  "What is his experience with SAP Business One?",
   "Tell me about Trade Easy",
   "What's his backend stack?",
 ];
@@ -86,12 +86,12 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
     <div
       role="dialog"
       aria-label="Ask about Supun"
-      className="fixed right-4 bottom-4 z-50 flex h-[min(32rem,calc(100vh-6rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-border bg-popover shadow-2xl sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-4 z-50 flex h-[min(32rem,calc(100vh-6rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-border bg-popover shadow-lg sm:right-6 sm:bottom-6"
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div className="flex items-center gap-2">
-          <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
-          <p className="text-sm font-semibold">Ask about Supun</p>
+          <MessageCircle aria-hidden="true" className="size-4 text-muted-foreground" strokeWidth={1.5} />
+          <p className="text-sm font-medium">Ask about Supun</p>
         </div>
         <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Close assistant" onClick={onClose}>
           <X aria-hidden="true" className="h-4 w-4" />
@@ -102,7 +102,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
         {messages.length === 0 ? (
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              Ask me about Supun&apos;s experience, projects, or skills.
+              Ask about Supun&apos;s experience, work or skills
             </p>
             <div className="flex flex-col gap-2">
               {STARTER_PROMPTS.map((prompt) => (
@@ -110,7 +110,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
                   key={prompt}
                   type="button"
                   onClick={() => sendMessage(prompt)}
-                  className="rounded-lg border border-border bg-card px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+                  className="rounded-lg border border-border bg-card px-3 py-2 text-left text-xs text-muted-foreground transition-colors duration-150 hover:border-foreground/25 hover:text-foreground"
                 >
                   {prompt}
                 </button>
@@ -143,7 +143,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask a question..."
+          placeholder="Ask a question"
           disabled={isStreaming}
           aria-label="Message"
         />
